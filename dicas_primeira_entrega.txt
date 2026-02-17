@@ -1,0 +1,168 @@
+**PRIMEIRA ENTREGA**
+
+1. Qual o nome do seu projeto?
+
+Estrutura: [Tarefa + objeto de análise + público-alvo/contexto] 
+
+Exemplo 1: Modelagem de Propensão ao Cancelamento de Assinantes em um Serviço de Streaming
+
+Exemplo 2: Modelagem de Detecção Automatizada de Nódulos Pulmonares em Radiografias de Tórax Adulto
+Sua Resposta:
+
+Diagnóstico de Fatores de Risco Disciplinar na Gestão de Polícia Militar: Uma Abordagem via Feature Importance
+
+Dica do professor: É sempre recomendável informar, já no título, que tipo de features serão utilizadas para a construção do modelo. Isso ajuda a deixar claro o escopo e a abordagem do trabalho. Por exemplo: “Diagnóstico de Fatores de Risco Disciplinar na Gestão da Polícia Militar: uma abordagem baseada em indicadores comportamentais.” 
+
+
+2. Qual é o objetivo principal do seu projeto?
+
+Estrutura: [Verbo no infinitivo + resultado mensurável + horizonte temporal] 
+
+Exemplo 1: Desenvolver um modelo supervisionado que estime a probabilidade de cancelamento para cada assinante da empresa StreamFX, nos próximos 60 dias.
+
+Exemplo 2: Desenvolver um modelo supervisionado que classifique imagens de radiografia de tórax quanto à presença de nódulo pulmonar ≥ 5 mm, em público adulto atendido em prontos socorros de hospitais públicos da cidade de São Paulo.
+Sua Resposta:
+
+Diagnosticar e hierarquizar os fatores que influenciam a reincidência disciplinar de curto prazo (90 dias) na PMESP, entregando um modelo de análise de risco.
+
+Dica do professor: informar os indicadores (features) 
+
+
+
+
+3. Conte mais a respeito do contexto do problema e de sua relevância prática.
+
+Exemplo 1: Com a multiplicação de ofertas de streaming, se tornou comum que os usuários troquem de plataformas, buscando ofertas mais atrativas. O churn remove milhões da receita recorrente, obrigando a priorizar retenção sobre aquisição, que é mais cara. A empresa dispõe de logs de consumo, dados demográficos, histórico de pagamentos e registros de suporte de 300 mil assinantes ativos em dezembro/24. Organizar essas informações em um modelo supervisionado permitirá gerar scores diários de cancelamento e acionar ofertas antes do desligamento.
+
+Exemplo 2: A demanda crescente por radiografias de tórax sobrecarrega os setores de imagem em prontos socorros públicos da cidade de São Paulo, prolongando o tempo de laudo e atrasando a detecção precoce do câncer pulmonar. Estudos mostram que até 20% dos pequenos nódulos não são percebidos na leitura inicial, resultando em diagnósticos tardios e custos terapêuticos mais altos. Por isso, foram coletados dados de 30.000 radiografias com laudos estruturados dentro desse contexto. A modelagem preditiva permitirá priorizar a análise de casos suspeitos em novos pacientes, reduzindo o tempo de diagnóstico e melhorando a sobrevida.
+Sua Resposta:
+
+A gestão da disciplina na Polícia Militar, embora regida por normas rígidas (RDPM), ainda carece de ferramentas analíticas para identificar a gênese das infrações. Atualmente, a atuação da Seção de Polícia Judiciária Militar e Disciplina (SPJMD) é predominantemente reativa, focada na instrução processual caso a caso. Não há um mapeamento estatístico que responda: quais características funcionais (tempo de serviço, unidade, histórico) mais influenciam o risco de um policial se tornar um possível transgressor? A ausência desse diagnóstico dificulta a implementação de políticas preventivas eficazes e ações de comando cirúrgicas.
+
+Dica do professor: ok 
+
+
+4. Qual é a origem da base de dados? Assinale uma alternativa.
+
+Atenção: A base de dados deve ser de origem real. Bases simuladas de forma artificial dificilmente conseguem reproduzir todas as dinâmicas estruturais de correlação que ocorrem entre múltiplas variáveis, bem como não agregam o mesmo valor no que diz respeito à resolução de um problema da realidade.
+
+□ Sites da internet
+
+□ Empresa onde trabalho ou já trabalhei
+
+□ Projetos acadêmicos anteriores
+
+□ Outros (especifique qual)
+
+ 
+
+Escolha a alternativa e escreve na caixa de texto abaixo. 
+Sua Resposta: Empresa onde trabalho (PMESP).
+Dica do professor: ok 
+
+
+18. Qual é a visão das observações na modelagem? 
+
+Exemplo correto: Visão assinante
+
+Exemplo errado: Visão COD_CL
+
+ 
+Sua Resposta:
+
+- Classificação de Comportamento (categórica): histórico disciplinar do militar (Excelente, Ótimo, Bom, Regular, Mau e para aqueles que são Oficiais, não tem comportamento).
+- Tempo de Serviço (ordinal): faixa de tempo na corporação, refletindo estágio probatório ou senioridade.
+- Recência do Último Processo respondido (numérica): número de dias desde a última instauração de procedimento ou processo disciplinar.
+- Origem da Comunicação (categórica): fonte da comunicação disciplinar (exemplos: civil, superior hierárquico, interna).
+- Pontos Negativos (2024) (numérica): quantidade de processos ous procedimentos respondidos acumulados de 2024 até agora.
+- Elogios Individuais (desde 2014) (numérica): total de elogios individuais recebidos desde 2014.
+- Modalidade de Policiamento (categórica): tipo de atividade exercida pelo militar (operacional ou administrativa).
+- Reincidência Específica (binária): indicador se a infração atual repete exatamente a mesma transgressão anterior.
+- Unidade de Classificação (OPM) (categórica): unidade de lotação do militar, refletindo contexto organizacional e liderança.
+- Quantidade de punições leve, média e grave na data do fato: perfil histórico disciplinar do policial
+- Se houve indícios de transgressão disciplinar, crime militar, crime comum ou elementos para sindicância: se houve indícios ou necessidade de apuração de cometimento de alguma infração regulada por algum processo. Também mostra o perfil disciplinar, porém analisando o fato pontual.
+
+Dica do professor: ok
+
+
+19. Qual é a descrição da variável resposta?
+
+ 
+
+Exemplo correto: Indicação de se o assinante cancelará (1) ou não (0) a sua assinatura na StreamFX nos 60 dias seguintes à data de referência.
+
+Exemplo errado: Cancelamento
+
+Exemplo correto: Presença (1) ou ausência (0) de nódulo pulmonar >= 5mm na imagem de radiografia.
+
+Exemplo errado: Nódulo pulmonar
+Sua Resposta:
+
+Indicação se o policial respondeu (1) ou não respondeu (0) algum procedimento ou processo disciplinar nos próximos 3 meses do último procedimento.
+Dica do professor: ok 
+
+
+20. Qual é a data de referência dos dados que serão considerados para construção e validação (simples/cruzada) dos modelos?
+
+ Exemplo: Dezembro/24
+Sua Resposta:
+
+19 de Setembro de 2025.
+Dica do professor: recomendo sempre utilizar o mês mais recente, ou seja, você avalia se o modelo está prevendo corretamente. 
+
+
+21. Serão reservados dados apartados no tempo para validação (out of time) dos modelos? Se sim, qual será a data de referência?
+
+Exemplo: Sim, Abril/25
+Sua Resposta:
+
+20 de agosto de 2025
+Dica do professor: Aqui houve a troca das datas. O penúltimo mês deve ser utilizado para a validação cruzada, enquanto o último mês deve ser reservado para out-of-time (OOT).
+
+
+22. A modelagem será de natureza preditiva ou diagnóstica?  Escolha a alternativa e escreve na caixa de texto abaixo.
+
+ 
+
+□ Preditiva (variável resposta que se manifesta no futuro, em relação à data de referência das observações)
+
+□ Diagnóstica (variável resposta simultânea no tempo, em relação à data de referência das observações)
+
+ 
+
+Exemplo 1: Streaming – a modelagem é preditiva, pois a variável resposta envolve o cancelamento nos próximos 60 dias de uma assinatura ativa num determinado recorte histórico.
+
+Exemplo 2: Radiografias de tórax – a modelagem é diagnóstica, pois a presença/ausência de nódulo pulmonar já é um fato no momento da coleta da imagem.
+
+ 
+Sua Resposta:
+
+Diagnóstica.
+Dica do professor: ok 
+
+**SEGUNDA ENTREGA**
+
+1. Quais foram os principais resultados que você obteve durante a análise exploratória univariada?
+Interprete os resultados de forma clara e prática sob a ótica do problema, mas mantendo o rigor técnico.
+
+2. Quais foram os principais resultados que você obteve durante a análise exploratória bivariada?
+Interprete os resultados de forma clara e prática sob a ótica do problema, mas mantendo o rigor técnico.
+
+3. Quais técnicas de modelagem supervisionada você já testou? Quais você ainda vai testar?
+Observação: Conforme consta no material de diretrizes do TCC, note que devem ser testadas todas as técnicas de modelagem que foram vistas ao longo do curso e que forem pertinentes ao problema em questão.
+
+4. Quais foram os cuidados técnicos que você adotou (ou pretende adotar) durante a modelagem?
+Tópicos relevantes: Criação de novas variáveis; processo de seleção de variáveis; balanceamento de variável resposta (em modelos de classificação); definição de hiperparâmetros; estratégia de otimização e escolha do melhor modelo; métricas de avaliação de desempenho etc.
+
+5. Quais foram os principais resultados já obtidos na modelagem?
+Tópicos relevantes: Métricas de desempenho dos modelos em conjuntos de treino e de teste; interpretação da força e da direção das relações exercidas pelas variáveis explicativas sobre a resposta.
+
+6. Você possui dúvidas técnicas a respeito da condução do trabalho? Se sim, descreva-as de forma clara, dividindo-as nas subseções a seguir e numerando-as de forma sequencial (1, 2, 3...). As dúvidas serão respondidas em sessão de orientação individual, em data a ser agendada.
+
+· Dúvidas sobre a estruturação da base de dados
+
+· Dúvidas sobre a condução da análise exploratória univariada ou bivariada
+
+· Dúvidas sobre a construção dos modelos
+
+· Dúvidas sobre a interpretação dos resultados e/ou conclusões de negócio
